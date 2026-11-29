@@ -276,7 +276,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; fl
 .links a, .email { color: var(--ink); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; }
 .links a:hover { color: var(--accent); }
 .links svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
-.sp-icon { width: 17px; height: 17px; flex: none; object-fit: contain; display: block; }
+.sp-icon { width: 20px; height: 20px; flex: none; object-fit: contain; display: block; }
 .email { font-family: var(--mono); font-weight: 400; font-size: 0.88rem; user-select: all; }
 .copy { font: 0.78rem var(--mono); border: 1px solid var(--line); background: var(--bg); color: var(--muted); padding: 2px 8px; border-radius: 4px; cursor: pointer; }
 .copy:hover { color: var(--accent); border-color: var(--accent); }
