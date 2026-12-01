@@ -128,33 +128,21 @@
   var pill = nav.querySelector('.pill');
   var current = -1;
 
-  // life timeline: click a photo to open it (and its siblings in the same entry) in the lightbox
-  Array.prototype.forEach.call(document.querySelectorAll('.life-media:not(.multi) img'), function (im) {
-    im.tabIndex = 0; im.setAttribute('role', 'button');
-    function open() {
-      var group = Array.prototype.slice.call(im.closest('.life-media').querySelectorAll('img'));
-      openSet(group.map(function (g) { return itemFromImg(g); }), group.indexOf(im), '', im);
-    }
-    im.addEventListener('click', open);
-    im.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
-  });
-
-  // life timeline: multi-media entries become one clickable tile
-  Array.prototype.forEach.call(document.querySelectorAll('.life-media.multi'), function (box) {
+  // life timeline: all entries become one clickable tile
+  Array.prototype.forEach.call(document.querySelectorAll('.life-media'), function (box) {
     var vids = Array.prototype.slice.call(box.querySelectorAll('video'));
     var imgs = Array.prototype.slice.call(box.querySelectorAll('img'));
     var isVideo = vids.length > 0;
     var els = isVideo ? vids : imgs;
+    var noun = (isVideo ? 'video' : 'photo') + (els.length > 1 ? 's' : '');
     var title = box.closest('.tl').querySelector('h3').textContent;
     vids.forEach(function (v) { v.controls = false; });
     box.tabIndex = 0; box.setAttribute('role', 'button');
-    box.setAttribute('aria-label', 'Open ' + els.length + (isVideo ? ' videos: ' : ' photos: ') + title);
+    box.setAttribute('aria-label', 'Open ' + els.length + ' ' + noun + ': ' + title);
 
     var badge = document.createElement('span');
     badge.className = 'folder-badge'; badge.setAttribute('aria-hidden', 'true');
-    badge.textContent = els.length + (isVideo ? ' videos' : ' photos');
+    badge.textContent = els.length + ' ' + noun;
     box.appendChild(badge);
 
     function open() {

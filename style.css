@@ -186,34 +186,26 @@ main { flex: 1; }
 
 /* life timeline (builds on .tl) */
 .tl.life { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
-.life-media { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.life-media.multi { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .tl.life { grid-template-columns: minmax(0, 1fr); } }
+
+/* life media: every entry collapses to one clickable tile */
+.life-media { display: block; position: relative; cursor: pointer; min-width: 0; }
 .life-media img, .life-media video {
   display: block; width: 100%; height: auto; box-sizing: border-box;
   border: 1px solid var(--line); border-radius: 8px; background: var(--accent-soft);
+  pointer-events: none;
 }
-.life-media.multi img { height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.life-media img { cursor: zoom-in; transition: filter .2s; }
-.life-media img:hover { filter: brightness(1.05); }
-.life-media img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (max-width: 700px) {
-  .tl.life { grid-template-columns: minmax(0, 1fr); }
-}
+.life-media img { transition: filter .2s; }
+.life-media:hover img { filter: brightness(1.05); }
+.life-media img:not(:first-of-type),
+.life-media video:not(:first-of-type) { display: none; }
+.life-media:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.life-media .folder-badge { z-index: 1; }
 
-/* multi-video entries collapse to one tile */
-.life-media.multi { display: block; position: relative; cursor: pointer; }
-.life-media.multi video:not(:first-of-type) { display: none; }
-.life-media.multi video { pointer-events: none; }
-.life-media.multi:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-.life-media.multi .folder-badge { z-index: 1; }
 .lb-inner video {
   max-width: 100%; max-height: calc(100vh - 120px);
   border-radius: 6px; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.35);
 }
-
-/* multi-photo entries collapse to one tile */
-.life-media.multi img:not(:first-of-type) { display: none; }
-.life-media.multi img { pointer-events: none; height: auto; aspect-ratio: auto; cursor: pointer; }
 
 .preview img { object-position: top center; }
 .byline { font-size: 0.9rem; color: var(--muted); }
